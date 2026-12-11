@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "194378529321",
+    "project_id": "monely-b651e",
+    "storage_bucket": "monely-b651e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:194378529321:android:26bb9cc6ec9f027f5e7a38",
+        "android_client_info": {
+          "package_name": "com.example.monely_kelompok_5"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "194378529321-tajsrge71uj8q20roh8at79fgsgn1mr4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.monely_kelompok_5",
+            "certificate_hash": "523ba08e6576b3a2bd4673667784fde8f4513c96"
+          }
+        },
+        {
+          "client_id": "194378529321-a97vru2jbrk0d38mg3bobb6bvrksctqs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBHC1xzPuKORVXJsZ4j2GE585qmlJeksI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "194378529321-a97vru2jbrk0d38mg3bobb6bvrksctqs.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "194378529321-jclkmdboded3rh8r1b0g555ul0105448.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.monelyKelompok5"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
