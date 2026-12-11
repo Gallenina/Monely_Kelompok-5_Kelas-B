@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'controllers/auth_controller.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'controllers/income_controller.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'services/local_storage_service.dart';
 
 import 'firebase_options.dart';
 import 'views/auth/login_view.dart';
@@ -14,6 +16,9 @@ import 'views/home/home_view.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Hive.initFlutter();
+  await LocalStorageService.init();
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

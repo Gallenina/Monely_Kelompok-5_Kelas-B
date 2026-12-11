@@ -32,6 +32,35 @@ class IncomeController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+
+      Future<void> fetchIncomes() async {
+    print('===== FETCH INCOMES DIPANGGIL =====');
+
+    try {
+      final userId = currentUserId;
+
+      print('USER ID: $userId');
+
+      if (userId == null) return;
+
+      isLoading.value = true;
+
+      final data = await _databaseHelper.getIncomes(userId);
+
+      print('JUMLAH PEMASUKAN DITERIMA: ${data.length}');
+
+      incomes.assignAll(data);
+    } catch (e) {
+      print('FETCH INCOMES ERROR: $e');
+
+      Get.snackbar(
+        'Gagal',
+        'Tidak dapat mengambil data pemasukan: $e',
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
   }
 
   // CREATE: Menambahkan pemasukan
