@@ -28,10 +28,10 @@ Monely adalah aplikasi pencatat keuangan yang membantu pengguna mengelola dan me
 - [x] Login dan autentikasi pengguna
 - [x] Integrasi database Cloud Firestore
 - [x] Pencatatan pemasukan
-- [ ] Pencatatan pengeluaran
+- [x] Pencatatan pengeluaran
 - [x] Grafik pemasukan berdasarkan bulan
 - [x] Pemilihan bulan dan tahun pada grafik
-- [ ] Riwayat transaksi
+- [x] Riwayat transaksi
 
 *Catatan: Sesuaikan tanda centang dengan status fitur terbaru dari seluruh anggota kelompok.*
 
