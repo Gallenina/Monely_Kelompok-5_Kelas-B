@@ -1,22 +1,21 @@
-
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
 class LocalStorageService {
   static const String incomeBoxName = 'incomes';
+  static const String expenseBoxName = 'expenses';
 
   // Membuka penyimpanan lokal pemasukan
   static Future<void> init() async {
     await Hive.openBox(incomeBoxName);
+    await Hive.openBox(expenseBoxName);
   }
 
   // Mengambil box pemasukan
   static Box get incomeBox => Hive.box(incomeBoxName);
+  static Box get expenseBox => Hive.box(expenseBoxName);
 
   // Menyimpan data pemasukan
-  static Future<void> saveIncome(
-    String id,
-    Map<String, dynamic> data,
-  ) async {
+  static Future<void> saveIncome(String id, Map<String, dynamic> data) async {
     await incomeBox.put(id, data);
   }
 

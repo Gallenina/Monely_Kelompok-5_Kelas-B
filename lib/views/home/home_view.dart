@@ -1,11 +1,17 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fl_chart/fl_chart.dart';
+
 import '../../controllers/income_controller.dart';
 
 import '../transactions/add_income_view.dart';
 import '../../controllers/auth_controller.dart';
+import '../transactions/add_expense_view.dart';
+import '../../controllers/expense_controller.dart';
+import '../../widgets/app_colors.dart';
+import '../../widgets/monely_text.dart';
+import '../profile/profile_view.dart';
+import '../transactions/history_view.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -16,6 +22,7 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> {
   late final IncomeController incomeController;
+  late final ExpenseController expenseController;
 
   DateTime selectedMonth = DateTime.now();
 
@@ -34,7 +41,6 @@ class _HomeViewState extends State<HomeView> {
     'Desember',
   ];
 
-   
   Future<void> _pickMonthYear() async {
     int tempMonth = selectedMonth.month;
     int tempYear = selectedMonth.year;
@@ -47,16 +53,18 @@ class _HomeViewState extends State<HomeView> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              title: const Text('Pilih Periode'),
+              scrollable: true,
+              title: const MonelyText(text: 'Pilih Periode', fontSize: 20, fontWeight: FontWeight.bold),
               content: SizedBox(
                 width: 320,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Tahun',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                    const MonelyText(
+                      text: 'Tahun',
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
                     ),
                     const SizedBox(height: 10),
                     Wrap(
@@ -66,14 +74,15 @@ class _HomeViewState extends State<HomeView> {
                         final year = currentYear - 10 + index;
 
                         return ChoiceChip(
-                          label: Text('$year'),
-                          selected: tempYear == year,
-                          selectedColor: forestMoss,
-                          labelStyle: TextStyle(
+                          label: MonelyText(
+                            text: '$year',
+                            fontSize: 14,
                             color: tempYear == year
                                 ? Colors.white
-                                : deepPine,
+                                : AppColors.deepPine,
                           ),
+                          selected: tempYear == year,
+                          selectedColor: AppColors.forestMoss,
                           onSelected: (_) {
                             setDialogState(() {
                               tempYear = year;
@@ -83,9 +92,10 @@ class _HomeViewState extends State<HomeView> {
                       }),
                     ),
                     const SizedBox(height: 20),
-                    const Text(
-                      'Bulan',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                    const MonelyText(
+                      text: 'Bulan',
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
                     ),
                     const SizedBox(height: 10),
                     Wrap(
@@ -93,14 +103,15 @@ class _HomeViewState extends State<HomeView> {
                       runSpacing: 8,
                       children: List.generate(12, (index) {
                         return ChoiceChip(
-                          label: Text(monthNames[index]),
-                          selected: tempMonth == index + 1,
-                          selectedColor: forestMoss,
-                          labelStyle: TextStyle(
+                          label: MonelyText(
+                            text: monthNames[index],
+                            fontSize: 14,
                             color: tempMonth == index + 1
                                 ? Colors.white
-                                : deepPine,
+                                : AppColors.deepPine,
                           ),
+                          selected: tempMonth == index + 1,
+                          selectedColor: AppColors.forestMoss,
                           onSelected: (_) {
                             setDialogState(() {
                               tempMonth = index + 1;
@@ -115,20 +126,17 @@ class _HomeViewState extends State<HomeView> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Batal'),
+                  child: const MonelyText(text: 'Batal', fontSize: 14, color: AppColors.forestMoss),
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    Navigator.pop(
-                      context,
-                      DateTime(tempYear, tempMonth),
-                    );
+                    Navigator.pop(context, DateTime(tempYear, tempMonth));
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: forestMoss,
+                    backgroundColor: AppColors.forestMoss,
                     foregroundColor: Colors.white,
                   ),
-                  child: const Text('Terapkan'),
+                  child: const MonelyText(text: 'Terapkan', fontSize: 14, color: Colors.white),
                 ),
               ],
             );
@@ -137,35 +145,55 @@ class _HomeViewState extends State<HomeView> {
       },
     );
 
-  if (result != null) {
-    setState(() {
-      selectedMonth = result;
-    });
+    if (result != null) {
+      setState(() {
+        selectedMonth = result;
+      });
+    }
   }
-}
 
   @override
   void initState() {
     super.initState();
 
     incomeController = Get.find<IncomeController>();
+    expenseController = Get.find<ExpenseController>();
+
     incomeController.fetchIncomes();
+    expenseController.fetchExpenses();
   }
 
-  static const Color deepPine = Color(0xFF122B2A);
-  static const Color forestMoss = Color(0xFF34645D);
-  static const Color sageMist = Color(0xFFAABBA0);
-  static const Color warmStone = Color(0xFFB9A88D);
-  static const Color linen = Color(0xFFE8E1D5);
-  static const Color snow = Color(0xFFF7F6EF);
-
   String formatRupiah(int amount) {
-  final formatted = amount.toString().replaceAllMapped(
-    RegExp(r'\B(?=(\d{3})+(?!\d))'),
-    (match) => '.',
-  );
+    final formatted = amount.toString().replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      (match) => '.',
+    );
 
-  return 'Rp$formatted';
+    return 'Rp$formatted';
+  }
+
+  //FORMAT ANGKA GRAFIK
+  String formatChartAmount(double value) {
+    String compact(double number) {
+      return number
+          .toStringAsFixed(1)
+          .replaceFirst(RegExp(r'\.0$'), '')
+          .replaceAll('.', ',');
+    }
+
+    if (value >= 1000000000) {
+      return '${compact(value / 1000000000)} M';
+    }
+
+    if (value >= 1000000) {
+      return '${compact(value / 1000000)} jt';
+    }
+
+    if (value >= 1000) {
+      return '${compact(value / 1000)} rb';
+    }
+
+    return value.toInt().toString();
   }
 
   @override
@@ -173,26 +201,28 @@ class _HomeViewState extends State<HomeView> {
     final AuthController authController = Get.find<AuthController>();
 
     return Scaffold(
-      backgroundColor: snow,
+      backgroundColor: AppColors.snow,
       body: SafeArea(
         child: Obx(() {
           final currentUser = authController.user.value;
           final email = currentUser?.email ?? '';
 
-          final userName = currentUser?.displayName ??
+          final userName =
+              currentUser?.displayName ??
               (email.isNotEmpty ? email.split('@').first : 'Pengguna');
 
-         final totalIncome = incomeController.incomes.fold<int>(
-              0,
-              (total, income) => total + income.amount,
-            );
-          final int totalExpenses = 0;
+          final totalIncome = incomeController.incomes.fold<int>(
+            0,
+            (total, income) => total + income.amount,
+          );
+          final int totalExpenses = expenseController.totalExpenses;
           final int totalBalance = totalIncome - totalExpenses;
+          final int todayExpenses = expenseController.todayExpenses;
 
           final monthlyIncomes = incomeController.incomes.where((income) {
-          return income.date.year == selectedMonth.year &&
-              income.date.month == selectedMonth.month;
-        }).toList();
+            return income.date.year == selectedMonth.year &&
+                income.date.month == selectedMonth.month;
+          }).toList();
 
           final Map<int, double> dailyIncome = {};
 
@@ -202,13 +232,34 @@ class _HomeViewState extends State<HomeView> {
             dailyIncome[day] = (dailyIncome[day] ?? 0) + income.amount;
           }
 
+          final monthlyExpenses = expenseController.expenses.where((expense) {
+            return expense.date.year == selectedMonth.year &&
+                expense.date.month == selectedMonth.month;
+          }).toList();
+
+          final Map<int, double> dailyExpense = {};
+
+          for (final expense in monthlyExpenses) {
+            final day = expense.date.day;
+
+            dailyExpense[day] = (dailyExpense[day] ?? 0) + expense.amount;
+          }
+
           final largestDailyIncome = dailyIncome.values.isEmpty
               ? 0.0
               : dailyIncome.values.reduce((a, b) => a > b ? a : b);
 
-          final chartMaxY = largestDailyIncome <= 0
+          final largestDailyExpense = dailyExpense.values.isEmpty
+              ? 0.0
+              : dailyExpense.values.reduce((a, b) => a > b ? a : b);
+
+          final largestDailyAmount = largestDailyIncome > largestDailyExpense
+              ? largestDailyIncome
+              : largestDailyExpense;
+
+          final chartMaxY = largestDailyAmount <= 0
               ? 100.0
-              : largestDailyIncome * 1.2;
+              : largestDailyAmount * 1.2;
 
           final chartInterval = chartMaxY / 4;
 
@@ -223,36 +274,30 @@ class _HomeViewState extends State<HomeView> {
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          Get.to(() => const AddIncomeView());
+                          Get.to(() => const ProfileView());
                         },
                         borderRadius: BorderRadius.circular(12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Halo,',
-                              style: TextStyle(
-                                color: forestMoss,
-                                fontSize: 15,
-                              ),
+                            const MonelyText(
+                              text: 'Halo,',
+                              color: AppColors.forestMoss,
+                              fontSize: 15,
                             ),
                             const SizedBox(height: 4),
-                            Text(
-                              '$userName 👋',
-                              style: const TextStyle(
-                                color: deepPine,
-                                fontSize: 23,
-                                fontWeight: FontWeight.bold,
-                              ),
+                            MonelyText(
+                              text: '$userName 👋',
+                              color: AppColors.deepPine,
+                              fontSize: 23,
+                              fontWeight: FontWeight.bold,
                               overflow: TextOverflow.ellipsis,
                             ),
                             const SizedBox(height: 4),
-                            const Text(
-                              'Bagaimana keuanganmu hari ini?',
-                              style: TextStyle(
-                                color: forestMoss,
-                                fontSize: 12,
-                              ),
+                            const MonelyText(
+                              text: 'Bagaimana keuanganmu hari ini?',
+                              color: AppColors.forestMoss,
+                              fontSize: 12,
                             ),
                           ],
                         ),
@@ -260,22 +305,19 @@ class _HomeViewState extends State<HomeView> {
                     ),
                     InkWell(
                       onTap: () {
-                        Get.snackbar(
-                          'Profil',
-                          'Halaman profil akan kita buat berikutnya.',
-                        );
+                        Get.to(() => const ProfileView());
                       },
                       borderRadius: BorderRadius.circular(30),
                       child: Container(
                         width: 48,
                         height: 48,
                         decoration: const BoxDecoration(
-                          color: linen,
+                          color: AppColors.linen,
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
                           Icons.person_outline,
-                          color: deepPine,
+                          color: AppColors.deepPine,
                           size: 28,
                         ),
                       ),
@@ -290,31 +332,27 @@ class _HomeViewState extends State<HomeView> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    color: deepPine,
+                    color: AppColors.deepPine,
                     borderRadius: BorderRadius.circular(22),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'TOTAL SALDO',
-                        style: TextStyle(
-                          color: linen,
-                          fontSize: 12,
-                          letterSpacing: 1.2,
-                        ),
+                      const MonelyText(
+                        text: 'TOTAL SALDO',
+                        color: AppColors.linen,
+                        fontSize: 12,
+                        letterSpacing: 1.2,
                       ),
                       const SizedBox(height: 10),
-                      Text(
-                        formatRupiah(totalBalance),
-                        style: const TextStyle(
-                          color: snow,
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      MonelyText(
+                        text: formatRupiah(totalBalance),
+                        color: AppColors.snow,
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
                       ),
                       const SizedBox(height: 22),
-                      const Divider(color: forestMoss),
+                      const Divider(color: AppColors.forestMoss),
                       const SizedBox(height: 12),
                       Row(
                         children: [
@@ -323,7 +361,7 @@ class _HomeViewState extends State<HomeView> {
                               icon: Icons.arrow_downward,
                               title: 'Pemasukan',
                               amount: formatRupiah(totalIncome),
-                              iconColor: sageMist,
+                              iconColor: AppColors.sageMist,
                             ),
                           ),
                           Expanded(
@@ -331,7 +369,7 @@ class _HomeViewState extends State<HomeView> {
                               icon: Icons.arrow_upward,
                               title: 'Pengeluaran',
                               amount: formatRupiah(totalExpenses),
-                              iconColor: warmStone,
+                              iconColor: AppColors.warmStone,
                             ),
                           ),
                         ],
@@ -342,22 +380,67 @@ class _HomeViewState extends State<HomeView> {
 
                 const SizedBox(height: 28),
 
-                // DIAGRAM KEUANGAN
-                const Text(
-                  'Statistik Keuangan',
-                  style: TextStyle(
-                    color: deepPine,
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
+                // PENGELUARAN HARI INI
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: AppColors.linen,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: AppColors.snow,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          Icons.account_balance_wallet_outlined,
+                          color: AppColors.forestMoss,
+                          size: 26,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const MonelyText(
+                              text: 'Pengeluaran Hari Ini',
+                              color: AppColors.forestMoss,
+                              fontSize: 13,
+                            ),
+                            const SizedBox(height: 5),
+                            MonelyText(
+                              text: formatRupiah(todayExpenses),
+                              color: AppColors.deepPine,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+
+                const SizedBox(height: 28),
+
+                // DIAGRAM KEUANGAN
+                const MonelyText(
+                  text: 'Statistik Keuangan',
+                  color: AppColors.deepPine,
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                ),
                 const SizedBox(height: 5),
-                const Text(
-                  'Ringkasan pemasukan dan pengeluaran bulanan',
-                  style: TextStyle(
-                    color: forestMoss,
-                    fontSize: 12,
-                  ),
+                const MonelyText(
+                  text: 'Ringkasan pemasukan dan pengeluaran bulanan',
+                  color: AppColors.forestMoss,
+                  fontSize: 12,
                 ),
                 const SizedBox(height: 14),
 
@@ -373,34 +456,32 @@ class _HomeViewState extends State<HomeView> {
                     children: [
                       // PILIH BULAN
                       Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '${monthNames[selectedMonth.month - 1]} ${selectedMonth.year}',
-                          style: const TextStyle(
-                            color: deepPine,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          MonelyText(
+                            text: '${monthNames[selectedMonth.month - 1]} ${selectedMonth.year}',
+                            color: AppColors.deepPine,
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                           ),
-                        ),
-                        IconButton(
-                          onPressed: _pickMonthYear,
-                          icon: const Icon(
-                            Icons.calendar_month,
-                            color: forestMoss,
+                          IconButton(
+                            onPressed: _pickMonthYear,
+                            icon: const Icon(
+                              Icons.calendar_month,
+                              color: AppColors.forestMoss,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
 
                       const SizedBox(height: 22),
 
                       // KETERANGAN GRAFIK
                       Row(
                         children: [
-                          _legendItem(sageMist, 'Pemasukan'),
+                          _legendItem(AppColors.forestMoss, 'Pemasukan'),
                           const SizedBox(width: 20),
-                          _legendItem(warmStone, 'Pengeluaran'),
+                          _legendItem(AppColors.warmStone, 'Pengeluaran'),
                         ],
                       ),
 
@@ -411,15 +492,15 @@ class _HomeViewState extends State<HomeView> {
                         height: 230,
                         child: BarChart(
                           BarChartData(
-                          maxY: chartMaxY,
-                          minY: 0,
+                            maxY: chartMaxY,
+                            minY: 0,
                             gridData: FlGridData(
                               show: true,
                               drawVerticalLine: false,
                               horizontalInterval: chartInterval,
                               getDrawingHorizontalLine: (value) {
                                 return FlLine(
-                                  color: linen,
+                                  color: AppColors.linen,
                                   strokeWidth: 1,
                                 );
                               },
@@ -437,15 +518,13 @@ class _HomeViewState extends State<HomeView> {
                               leftTitles: AxisTitles(
                                 sideTitles: SideTitles(
                                   showTitles: true,
-                                  reservedSize: 35,
+                                  reservedSize: 48,
                                   interval: chartInterval,
                                   getTitlesWidget: (value, meta) {
-                                    return Text(
-                                      value.toInt().toString(),
-                                      style: const TextStyle(
-                                        color: forestMoss,
-                                        fontSize: 10,
-                                      ),
+                                    return MonelyText(
+                                      text: formatChartAmount(value),
+                                      color: AppColors.forestMoss,
+                                      fontSize: 10,
                                     );
                                   },
                                 ),
@@ -456,40 +535,39 @@ class _HomeViewState extends State<HomeView> {
                                   reservedSize: 28,
                                   interval: 5,
                                   getTitlesWidget: (value, meta) {
-                                    return Text(
-                                      value.toInt().toString(),
-                                      style: const TextStyle(
-                                        color: forestMoss,
-                                        fontSize: 10,
-                                      ),
+                                    return MonelyText(
+                                      text: value.toInt().toString(),
+                                      color: AppColors.forestMoss,
+                                      fontSize: 10,
                                     );
                                   },
                                 ),
                               ),
                             ),
-                           barGroups: List.generate(31, (index) {
-                            final day = index + 1;
-                            final income = dailyIncome[day] ?? 0.0;
+                            barGroups: List.generate(31, (index) {
+                              final day = index + 1;
+                              final income = dailyIncome[day] ?? 0.0;
+                              final expense = dailyExpense[day] ?? 0.0;
 
-                            return BarChartGroupData(
-                              x: day,
-                              barsSpace: 3,
-                              barRods: [
-                                BarChartRodData(
-                                  toY: income,
-                                  color: forestMoss,
-                                  width: 5,
-                                  borderRadius: BorderRadius.circular(3),
-                                ),
-                                BarChartRodData(
-                                  toY: 0,
-                                  color: warmStone,
-                                  width: 5,
-                                  borderRadius: BorderRadius.circular(3),
-                                ),
-                              ],
-                            );
-                          }),
+                              return BarChartGroupData(
+                                x: day,
+                                barsSpace: 3,
+                                barRods: [
+                                  BarChartRodData(
+                                    toY: income,
+                                    color: AppColors.forestMoss,
+                                    width: 5,
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                  BarChartRodData(
+                                    toY: expense,
+                                    color: AppColors.warmStone,
+                                    width: 5,
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
+                                ],
+                              );
+                            }),
                           ),
                         ),
                       ),
@@ -501,19 +579,18 @@ class _HomeViewState extends State<HomeView> {
                         width: double.infinity,
                         child: ElevatedButton.icon(
                           onPressed: () {
-                            Get.snackbar(
-                              'Riwayat Transaksi',
-                              'Halaman riwayat akan kita buat berikutnya.',
+                            Get.to(
+                              () => HistoryView(
+                                initialMonth: selectedMonth,
+                              ),
                             );
                           },
                           icon: const Icon(Icons.history),
-                          label: const Text('Lihat Riwayat Transaksi'),
+                          label: const MonelyText(text: 'Lihat Riwayat Transaksi', fontSize: 14, color: Colors.white),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: forestMoss,
+                            backgroundColor: AppColors.forestMoss,
                             foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 14,
-                            ),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -527,13 +604,11 @@ class _HomeViewState extends State<HomeView> {
                 const SizedBox(height: 28),
 
                 // TOMBOL TAMBAH TRANSAKSI
-                const Text(
-                  'Catat Transaksi',
-                  style: TextStyle(
-                    color: deepPine,
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
-                  ),
+                const MonelyText(
+                  text: 'Catat Transaksi',
+                  color: AppColors.deepPine,
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
                 ),
                 const SizedBox(height: 14),
 
@@ -544,7 +619,7 @@ class _HomeViewState extends State<HomeView> {
                         title: 'Pemasukan',
                         subtitle: 'Tambah pemasukan',
                         icon: Icons.add_circle_outline,
-                        color: forestMoss,
+                        color: AppColors.forestMoss,
                         onTap: () {
                           Get.to(() => const AddIncomeView());
                         },
@@ -556,31 +631,16 @@ class _HomeViewState extends State<HomeView> {
                         title: 'Pengeluaran',
                         subtitle: 'Tambah pengeluaran',
                         icon: Icons.remove_circle_outline,
-                        color: warmStone,
+                        color: AppColors.warmStone,
                         onTap: () {
-                          Get.snackbar(
-                            'Pengeluaran',
-                            'Halaman tambah pengeluaran akan kita buat berikutnya.',
-                          );
+                          Get.to(() => const AddExpenseView());
                         },
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 25),
-
-                // LOGOUT
-                Center(
-                  child: TextButton.icon(
-                    onPressed: authController.logout,
-                    icon: const Icon(Icons.logout, size: 18),
-                    label: const Text('Keluar dari akun'),
-                    style: TextButton.styleFrom(
-                      foregroundColor: forestMoss,
-                    ),
-                  ),
-                ),
+                const SizedBox(height: 20),
               ],
             ),
           );
@@ -604,24 +664,20 @@ class _HomeViewState extends State<HomeView> {
             Icon(icon, color: iconColor, size: 19),
             const SizedBox(width: 6),
             Flexible(
-              child: Text(
-                title,
-                style: const TextStyle(
-                  color: linen,
-                  fontSize: 12,
-                ),
+              child: MonelyText(
+                text: title,
+                color: AppColors.linen,
+                fontSize: 12,
               ),
             ),
           ],
         ),
         const SizedBox(height: 8),
-        Text(
-          amount,
-          style: const TextStyle(
-            color: snow,
-            fontSize: 17,
-            fontWeight: FontWeight.bold,
-          ),
+        MonelyText(
+          text: amount,
+          color: AppColors.snow,
+          fontSize: 17,
+          fontWeight: FontWeight.bold,
         ),
       ],
     );
@@ -634,18 +690,13 @@ class _HomeViewState extends State<HomeView> {
         Container(
           width: 10,
           height: 10,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 7),
-        Text(
-          title,
-          style: const TextStyle(
-            color: deepPine,
-            fontSize: 12,
-          ),
+        MonelyText(
+          text: title,
+          color: AppColors.deepPine,
+          fontSize: 12,
         ),
       ],
     );
@@ -673,21 +724,17 @@ class _HomeViewState extends State<HomeView> {
           children: [
             Icon(icon, color: Colors.white, size: 30),
             const SizedBox(height: 15),
-            Text(
-              title,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
+            MonelyText(
+              text: title,
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
             ),
             const SizedBox(height: 5),
-            Text(
-              subtitle,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 10,
-              ),
+            MonelyText(
+              text: subtitle,
+              color: Colors.white,
+              fontSize: 10,
             ),
           ],
         ),

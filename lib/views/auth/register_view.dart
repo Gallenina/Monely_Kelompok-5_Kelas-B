@@ -1,6 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../widgets/monely_text.dart';
+import '../../widgets/app_colors.dart';
 
 import '../../controllers/auth_controller.dart';
 
@@ -24,10 +25,6 @@ class _RegisterViewState extends State<RegisterView> {
   bool isPasswordVisible = false;
   bool isConfirmPasswordVisible = false;
 
-  static const Color deepPine = Color(0xFF122B2A);
-  static const Color forestMoss = Color(0xFF34645D);
-  static const Color linen = Color(0xFFE8E1D5);
-  static const Color snow = Color(0xFFF7F6EF);
 
   @override
   void dispose() {
@@ -50,77 +47,75 @@ class _RegisterViewState extends State<RegisterView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: snow,
+      backgroundColor: AppColors.snow,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 28,
-              vertical: 24,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
             child: Form(
               key: formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Logo Monely
-                  Center(
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 70,
-                          height: 70,
-                          decoration: BoxDecoration(
-                            color: deepPine,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: const Icon(
-                            Icons.account_balance_wallet_outlined,
-                            color: snow,
-                            size: 36,
-                          ),
+                Center(
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 75,
+                        height: 75,
+                        decoration: BoxDecoration(
+                          color: AppColors.deepPine,
+                          borderRadius: BorderRadius.circular(22),
                         ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Monely',
-                          style: TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: deepPine,
-                          ),
+                        child: Image.asset(
+                          'assets/images/monely_logo.png',
+                          width: 55,
+                          height: 55,
+                          fit: BoxFit.contain,
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 14),
+                      const MonelyText(
+                        text: 'Monely',
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.deepPine,
+                      ),
+                      const SizedBox(height: 5),
+                      const MonelyText(
+                        text: 'Ceritakan Keuanganmu Hari Ini!',
+                        fontSize: 13,
+                        color: AppColors.forestMoss,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ),
+                ),
 
-                  const SizedBox(height: 35),
+                const SizedBox(height: 45),
 
-                  const Text(
-                    'Create Account',
-                    style: TextStyle(
-                      fontSize: 27,
-                      fontWeight: FontWeight.bold,
-                      color: deepPine,
-                    ),
+                  const MonelyText(
+                    text: 'Create Account',
+                    fontSize: 27,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.deepPine,
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Buat akun Monely dan mulai kelola keuanganmu.',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: forestMoss,
-                    ),
+                  const MonelyText(
+                    text: 'Buat akun Monely dan mulai kelola keuanganmu.',
+                    fontSize: 14,
+                    color: AppColors.forestMoss,
                   ),
 
                   const SizedBox(height: 28),
 
                   // Nama
-                  const Text(
-                    'Nama Lengkap',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: deepPine,
-                    ),
+                  const MonelyText(
+                    text: 'Nama Lengkap',
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.deepPine,
+                    fontSize: 14,
                   ),
                   const SizedBox(height: 9),
                   TextFormField(
@@ -129,10 +124,10 @@ class _RegisterViewState extends State<RegisterView> {
                       hintText: 'Masukkan nama lengkap',
                       prefixIcon: const Icon(
                         Icons.person_outline,
-                        color: forestMoss,
+                        color: AppColors.forestMoss,
                       ),
                       filled: true,
-                      fillColor: linen.withValues(alpha: 0.45),
+                      fillColor: AppColors.linen.withValues(alpha: 0.45),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide.none,
@@ -149,12 +144,11 @@ class _RegisterViewState extends State<RegisterView> {
                   const SizedBox(height: 20),
 
                   // Email
-                  const Text(
-                    'Email',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: deepPine,
-                    ),
+                  const MonelyText(
+                    text: 'Email',
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.deepPine,
+                    fontSize: 14,
                   ),
                   const SizedBox(height: 9),
                   TextFormField(
@@ -164,10 +158,10 @@ class _RegisterViewState extends State<RegisterView> {
                       hintText: 'Masukkan email kamu',
                       prefixIcon: const Icon(
                         Icons.email_outlined,
-                        color: forestMoss,
+                        color: AppColors.forestMoss,
                       ),
                       filled: true,
-                      fillColor: linen.withValues(alpha: 0.45),
+                      fillColor: AppColors.linen.withValues(alpha: 0.45),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide.none,
@@ -187,12 +181,11 @@ class _RegisterViewState extends State<RegisterView> {
                   const SizedBox(height: 20),
 
                   // Password
-                  const Text(
-                    'Password',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: deepPine,
-                    ),
+                  const MonelyText(
+                    text: 'Password',
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.deepPine,
+                    fontSize: 14,
                   ),
                   const SizedBox(height: 9),
                   TextFormField(
@@ -202,7 +195,7 @@ class _RegisterViewState extends State<RegisterView> {
                       hintText: 'Buat password',
                       prefixIcon: const Icon(
                         Icons.lock_outline,
-                        color: forestMoss,
+                        color: AppColors.forestMoss,
                       ),
                       suffixIcon: IconButton(
                         onPressed: () {
@@ -214,11 +207,11 @@ class _RegisterViewState extends State<RegisterView> {
                           isPasswordVisible
                               ? Icons.visibility_off_outlined
                               : Icons.visibility_outlined,
-                          color: forestMoss,
+                          color: AppColors.forestMoss,
                         ),
                       ),
                       filled: true,
-                      fillColor: linen.withValues(alpha: 0.45),
+                      fillColor: AppColors.linen.withValues(alpha: 0.45),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide.none,
@@ -238,12 +231,11 @@ class _RegisterViewState extends State<RegisterView> {
                   const SizedBox(height: 20),
 
                   // Konfirmasi Password
-                  const Text(
-                    'Konfirmasi Password',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: deepPine,
-                    ),
+                  const MonelyText(
+                    text: 'Konfirmasi Password',
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.deepPine,
+                    fontSize: 14,
                   ),
                   const SizedBox(height: 9),
                   TextFormField(
@@ -253,7 +245,7 @@ class _RegisterViewState extends State<RegisterView> {
                       hintText: 'Ulangi password',
                       prefixIcon: const Icon(
                         Icons.lock_outline,
-                        color: forestMoss,
+                        color: AppColors.forestMoss,
                       ),
                       suffixIcon: IconButton(
                         onPressed: () {
@@ -266,11 +258,11 @@ class _RegisterViewState extends State<RegisterView> {
                           isConfirmPasswordVisible
                               ? Icons.visibility_off_outlined
                               : Icons.visibility_outlined,
-                          color: forestMoss,
+                          color: AppColors.forestMoss,
                         ),
                       ),
                       filled: true,
-                      fillColor: linen.withValues(alpha: 0.45),
+                      fillColor: AppColors.linen.withValues(alpha: 0.45),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide.none,
@@ -299,22 +291,19 @@ class _RegisterViewState extends State<RegisterView> {
                             ? null
                             : handleRegister,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: deepPine,
-                          foregroundColor: snow,
+                          backgroundColor: AppColors.deepPine,
+                          foregroundColor: AppColors.snow,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
                         child: authController.isLoading.value
-                            ? const CircularProgressIndicator(
-                                color: snow,
-                              )
-                            : const Text(
-                                'Daftar',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                            ? const CircularProgressIndicator(color: AppColors.snow)
+                            : const MonelyText(
+                                text: 'Daftar',
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.snow,
                               ),
                       ),
                     ),
@@ -327,19 +316,19 @@ class _RegisterViewState extends State<RegisterView> {
                     child: Wrap(
                       alignment: WrapAlignment.center,
                       children: [
-                        const Text(
-                          'Sudah punya akun? ',
-                          style: TextStyle(color: forestMoss),
+                        const MonelyText(
+                          text: 'Sudah punya akun? ',
+                          color: AppColors.forestMoss,
+                          fontSize: 14,
                         ),
                         GestureDetector(
                           onTap: () => Get.back(),
-                          child: const Text(
-                            'Login',
-                            style: TextStyle(
-                              color: deepPine,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          child: const MonelyText(
+                                   text: 'Login',
+                                   color: AppColors.deepPine,
+                                   fontWeight: FontWeight.bold,
+                                   fontSize: 14,
+                                 ),
                         ),
                       ],
                     ),

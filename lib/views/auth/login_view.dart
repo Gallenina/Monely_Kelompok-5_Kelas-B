@@ -1,7 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../widgets/monely_text.dart';
+import '../../widgets/app_colors.dart';
 
 import '../../controllers/auth_controller.dart';
 
@@ -22,99 +23,90 @@ class _LoginViewState extends State<LoginView> {
 
   bool isPasswordVisible = false;
 
-  // Nordic Forest Color Palette
-  static const Color deepPine = Color(0xFF122B2A);
-  static const Color forestMoss = Color(0xFF34645D);
-  static const Color sageMist = Color(0xFFAABBA0);
-  static const Color warmStone = Color(0xFFB9A88D);
-  static const Color linen = Color(0xFFE8E1D5);
-  static const Color snow = Color(0xFFF7F6EF);
+  Future<void> _showActivateEmailDialog() async {
+    final passwordController = TextEditingController();
+    final confirmPasswordController = TextEditingController();
 
-    Future<void> _showActivateEmailDialog() async {
-      final passwordController = TextEditingController();
-      final confirmPasswordController = TextEditingController();
-
-      try {
-        final result = await showDialog<bool>(
-          context: context,
-          builder: (dialogContext) {
-            return AlertDialog(
-              title: const Text('Aktifkan Login Email'),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'Buat password Monely untuk akun Google kamu.',
-                  ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: passwordController,
-                    obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Password baru',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: confirmPasswordController,
-                    obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Konfirmasi password',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(dialogContext, false);
-                  },
-                  child: const Text('Batal'),
+    try {
+      final result = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) {
+          return AlertDialog(
+            title: const MonelyText(text: 'Aktifkan Login Email', fontSize: 14),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const MonelyText(
+                  text: 'Buat password Monely untuk akun Google kamu.',
+                  fontSize: 14,
                 ),
-                ElevatedButton(
-                  onPressed: () {
-                    final password = passwordController.text;
-                    final confirmPassword =
-                        confirmPasswordController.text;
-
-                    if (password.length < 6) {
-                      Get.snackbar(
-                        'Password terlalu pendek',
-                        'Password minimal 6 karakter.',
-                      );
-                      return;
-                    }
-
-                    if (password != confirmPassword) {
-                      Get.snackbar(
-                        'Password tidak cocok',
-                        'Pastikan konfirmasi password sama.',
-                      );
-                      return;
-                    }
-
-                    Navigator.pop(dialogContext, true);
-                  },
-                  child: const Text('Lanjutkan'),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Password baru',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: confirmPasswordController,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Konfirmasi password',
+                    border: OutlineInputBorder(),
+                  ),
                 ),
               ],
-            );
-          },
-        );
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext, false);
+                },
+                child: const MonelyText(text: 'Batal', fontSize: 14),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  final password = passwordController.text;
+                  final confirmPassword = confirmPasswordController.text;
 
-        if (result == true) {
-          await authController.activateEmailLogin(
-            password: passwordController.text,
+                  if (password.length < 6) {
+                    Get.snackbar(
+                      'Password terlalu pendek',
+                      'Password minimal 6 karakter.',
+                    );
+                    return;
+                  }
+
+                  if (password != confirmPassword) {
+                    Get.snackbar(
+                      'Password tidak cocok',
+                      'Pastikan konfirmasi password sama.',
+                    );
+                    return;
+                  }
+
+                  Navigator.pop(dialogContext, true);
+                },
+                child: const MonelyText(text: 'Lanjutkan', fontSize: 14),
+              ),
+            ],
           );
-        }
-      } finally {
-        passwordController.dispose();
-        confirmPasswordController.dispose();
-      }
-    }
+        },
+      );
 
+      if (result == true) {
+        await authController.activateEmailLogin(
+          password: passwordController.text,
+        );
+      }
+    } finally {
+      passwordController.dispose();
+      confirmPasswordController.dispose();
+    }
+  }
 
   @override
   void dispose() {
@@ -135,14 +127,11 @@ class _LoginViewState extends State<LoginView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: snow,
+      backgroundColor: AppColors.snow,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 28,
-              vertical: 24,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
             child: Form(
               key: formKey,
               child: Column(
@@ -156,30 +145,30 @@ class _LoginViewState extends State<LoginView> {
                           width: 75,
                           height: 75,
                           decoration: BoxDecoration(
-                            color: deepPine,
+                            color: AppColors.deepPine,
                             borderRadius: BorderRadius.circular(22),
                           ),
                           child: Image.asset(
-                          'assets/images/monely_logo.png',
-                          width: 55,
-                          height: 55,
-                          fit: BoxFit.contain,
-                        ),
+                            'assets/images/monely_logo.png',
+                            width: 55,
+                            height: 55,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                         const SizedBox(height: 14),
                         const MonelyText(
                           text: 'Monely',
                           fontSize: 30,
                           fontWeight: FontWeight.bold,
-                          color: deepPine,
+                          color: AppColors.deepPine,
                         ),
                         const SizedBox(height: 5),
                         const MonelyText(
-                        text: 'Ceritakan Keuanganmu Hari Ini!',
-                        fontSize: 13,
-                        color: forestMoss,
-                        textAlign: TextAlign.center,
-                      ),
+                          text: 'Ceritakan Keuanganmu Hari Ini!',
+                          fontSize: 13,
+                          color: AppColors.forestMoss,
+                          textAlign: TextAlign.center,
+                        ),
                       ],
                     ),
                   ),
@@ -190,24 +179,23 @@ class _LoginViewState extends State<LoginView> {
                     text: 'Welcome Back!',
                     fontSize: 27,
                     fontWeight: FontWeight.bold,
-                    color: deepPine,
+                    color: AppColors.deepPine,
                   ),
                   const SizedBox(height: 8),
                   const MonelyText(
                     text: 'Login untuk melanjutkan ke akun Monely kamu.',
                     fontSize: 14,
-                    color: forestMoss,
+                    color: AppColors.forestMoss,
                   ),
 
                   const SizedBox(height: 28),
 
                   // Email
-                  const Text(
-                    'Email',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: deepPine,
-                    ),
+                  const MonelyText(
+                    text: 'Email',
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.deepPine,
+                    fontSize: 14,
                   ),
                   const SizedBox(height: 9),
                   TextFormField(
@@ -217,10 +205,10 @@ class _LoginViewState extends State<LoginView> {
                       hintText: 'Masukkan email kamu',
                       prefixIcon: const Icon(
                         Icons.email_outlined,
-                        color: forestMoss,
+                        color: AppColors.forestMoss,
                       ),
                       filled: true,
-                      fillColor: linen.withValues(alpha: 0.45),
+                      fillColor: AppColors.linen.withValues(alpha: 0.45),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide.none,
@@ -240,12 +228,11 @@ class _LoginViewState extends State<LoginView> {
                   const SizedBox(height: 20),
 
                   // Password
-                  const Text(
-                    'Password',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: deepPine,
-                    ),
+                  const MonelyText(
+                    text: 'Password',
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.deepPine,
+                    fontSize: 14,
                   ),
                   const SizedBox(height: 9),
                   TextFormField(
@@ -255,7 +242,7 @@ class _LoginViewState extends State<LoginView> {
                       hintText: 'Masukkan password',
                       prefixIcon: const Icon(
                         Icons.lock_outline,
-                        color: forestMoss,
+                        color: AppColors.forestMoss,
                       ),
                       suffixIcon: IconButton(
                         onPressed: () {
@@ -267,11 +254,11 @@ class _LoginViewState extends State<LoginView> {
                           isPasswordVisible
                               ? Icons.visibility_off_outlined
                               : Icons.visibility_outlined,
-                          color: forestMoss,
+                          color: AppColors.forestMoss,
                         ),
                       ),
                       filled: true,
-                      fillColor: linen.withValues(alpha: 0.45),
+                      fillColor: AppColors.linen.withValues(alpha: 0.45),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide.none,
@@ -297,22 +284,21 @@ class _LoginViewState extends State<LoginView> {
                             ? null
                             : handleLogin,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: deepPine,
-                          foregroundColor: snow,
+                          backgroundColor: AppColors.deepPine,
+                          foregroundColor: AppColors.snow,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
                         child: authController.isLoading.value
                             ? const CircularProgressIndicator(
-                                color: snow,
+                                color: AppColors.snow,
                               )
-                            : const Text(
-                                'Login',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                            : const MonelyText(
+                                text: 'Login',
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.snow,
                               ),
                       ),
                     ),
@@ -323,18 +309,16 @@ class _LoginViewState extends State<LoginView> {
                   // Pembatas
                   const Row(
                     children: [
-                      Expanded(child: Divider(color: warmStone)),
+                      Expanded(child: Divider(color: AppColors.warmStone)),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          'atau masuk dengan',
-                          style: TextStyle(
-                            color: forestMoss,
-                            fontSize: 12,
-                          ),
+                        child: MonelyText(
+                          text: 'atau masuk dengan',
+                          color: AppColors.forestMoss,
+                          fontSize: 12,
                         ),
                       ),
-                      Expanded(child: Divider(color: warmStone)),
+                      Expanded(child: Divider(color: AppColors.warmStone)),
                     ],
                   ),
 
@@ -352,17 +336,16 @@ class _LoginViewState extends State<LoginView> {
                         icon: const Icon(
                           Icons.g_mobiledata,
                           size: 30,
-                          color: deepPine,
+                          color: AppColors.deepPine,
                         ),
-                        label: const Text(
-                          'Login dengan Google',
-                          style: TextStyle(
-                            color: deepPine,
-                            fontWeight: FontWeight.w600,
-                          ),
+                        label: const MonelyText(
+                          text: 'Login dengan Google',
+                          color: AppColors.deepPine,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
                         ),
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: sageMist),
+                          side: const BorderSide(color: AppColors.sageMist),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
@@ -377,8 +360,9 @@ class _LoginViewState extends State<LoginView> {
                     onPressed: authController.isLoading.value
                         ? null
                         : _showActivateEmailDialog,
-                    child: const Text(
-                      'Sudah punya akun Google? Aktifkan Login Email & Password',
+                    child: const MonelyText(
+                      text: 'Sudah punya akun Google? Aktifkan Login Email & Password',
+                      fontSize: 14,
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -390,20 +374,20 @@ class _LoginViewState extends State<LoginView> {
                     child: Wrap(
                       alignment: WrapAlignment.center,
                       children: [
-                        const Text(
-                          'Belum punya akun? ',
-                          style: TextStyle(color: forestMoss),
+                        const MonelyText(
+                          text: 'Belum punya akun? ',
+                          color: AppColors.forestMoss,
+                          fontSize: 14,
                         ),
                         GestureDetector(
                           onTap: () {
                             Get.toNamed('/register');
                           },
-                          child: const Text(
-                            'Daftar sekarang',
-                            style: TextStyle(
-                              color: deepPine,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          child: const MonelyText(
+                            text: 'Daftar sekarang',
+                            color: AppColors.deepPine,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
                           ),
                         ),
                       ],
