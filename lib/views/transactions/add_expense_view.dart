@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -19,8 +18,7 @@ class _AddExpenseViewState extends State<AddExpenseView> {
   final nominalController = TextEditingController();
   final noteController = TextEditingController();
 
-  final ExpenseController expenseController =
-      Get.find<ExpenseController>();
+  final ExpenseController expenseController = Get.find<ExpenseController>();
 
   String? selectedCategory;
   DateTime selectedDate = DateTime.now();
@@ -45,10 +43,7 @@ class _AddExpenseViewState extends State<AddExpenseView> {
     }
 
     if (selectedCategory == null) {
-      Get.snackbar(
-        'Perhatian',
-        'Silakan pilih kategori pengeluaran.',
-      );
+      Get.snackbar('Perhatian', 'Silakan pilih kategori pengeluaran.');
       return;
     }
 
@@ -138,10 +133,7 @@ class _AddExpenseViewState extends State<AddExpenseView> {
             const SizedBox(height: 10),
 
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 8,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: AppColors.linen,
                 borderRadius: BorderRadius.circular(16),
@@ -161,9 +153,7 @@ class _AddExpenseViewState extends State<AddExpenseView> {
                     child: TextField(
                       controller: nominalController,
                       keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       decoration: const InputDecoration(
                         hintText: '0',
                         border: InputBorder.none,
@@ -206,10 +196,7 @@ class _AddExpenseViewState extends State<AddExpenseView> {
               items: categories.map((category) {
                 return DropdownMenuItem(
                   value: category,
-                  child: MonelyText(
-                    text: category,
-                    fontSize: 14,
-                  ),
+                  child: MonelyText(text: category, fontSize: 14),
                 );
               }).toList(),
               onChanged: (value) {

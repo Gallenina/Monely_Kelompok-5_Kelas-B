@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -22,12 +21,10 @@ class EditTransactionDialog extends StatefulWidget {
   });
 
   @override
-  State<EditTransactionDialog> createState() =>
-      _EditTransactionDialogState();
+  State<EditTransactionDialog> createState() => _EditTransactionDialogState();
 }
 
-class _EditTransactionDialogState
-    extends State<EditTransactionDialog> {
+class _EditTransactionDialogState extends State<EditTransactionDialog> {
   final formKey = GlobalKey<FormState>();
 
   late final TextEditingController nominalController;
@@ -41,13 +38,9 @@ class _EditTransactionDialogState
   void initState() {
     super.initState();
 
-    nominalController = TextEditingController(
-      text: widget.amount.toString(),
-    );
+    nominalController = TextEditingController(text: widget.amount.toString());
 
-    noteController = TextEditingController(
-      text: widget.note,
-    );
+    noteController = TextEditingController(text: widget.note);
 
     selectedCategory = widget.category;
     selectedDate = widget.date;
@@ -117,9 +110,7 @@ class _EditTransactionDialogState
   }
 
   // FORMAT INPUT
-  InputDecoration inputDecoration({
-    String? hintText,
-  }) {
+  InputDecoration inputDecoration({String? hintText}) {
     return InputDecoration(
       hintText: hintText,
       filled: true,
@@ -149,16 +140,12 @@ class _EditTransactionDialogState
 
   @override
   Widget build(BuildContext context) {
-    final type = widget.isIncome
-        ? 'Pemasukan'
-        : 'Pengeluaran';
+    final type = widget.isIncome ? 'Pemasukan' : 'Pengeluaran';
 
     return AlertDialog(
       backgroundColor: AppColors.snow,
       scrollable: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
 
       title: MonelyText(
         text: 'Edit $type',
@@ -198,12 +185,8 @@ class _EditTransactionDialogState
               TextFormField(
                 controller: nominalController,
                 keyboardType: TextInputType.number,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                ],
-                decoration: inputDecoration(
-                  hintText: '0',
-                ).copyWith(
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: inputDecoration(hintText: '0').copyWith(
                   prefixIcon: const Padding(
                     padding: EdgeInsets.all(14),
                     child: MonelyText(
@@ -248,10 +231,7 @@ class _EditTransactionDialogState
                 items: categories.map((category) {
                   return DropdownMenuItem(
                     value: category,
-                    child: MonelyText(
-                      text: category,
-                      fontSize: 14,
-                    ),
+                    child: MonelyText(text: category, fontSize: 14),
                   );
                 }).toList(),
                 onChanged: (value) {
@@ -280,9 +260,7 @@ class _EditTransactionDialogState
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: AppColors.linen.withValues(
-                      alpha: 0.6,
-                    ),
+                    color: AppColors.linen.withValues(alpha: 0.6),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Row(
@@ -325,9 +303,7 @@ class _EditTransactionDialogState
               TextFormField(
                 controller: noteController,
                 maxLines: 3,
-                decoration: inputDecoration(
-                  hintText: 'Tambahkan catatan',
-                ),
+                decoration: inputDecoration(hintText: 'Tambahkan catatan'),
               ),
             ],
           ),

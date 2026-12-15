@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -14,13 +13,11 @@ class ProfileView extends StatefulWidget {
 }
 
 class _ProfileViewState extends State<ProfileView> {
-  final AuthController authController =
-      Get.find<AuthController>();
+  final AuthController authController = Get.find<AuthController>();
 
   // EDIT NAMA PROFIL
   Future<void> editName() async {
-    String name =
-        authController.user.value?.displayName ?? '';
+    String name = authController.user.value?.displayName ?? '';
 
     final result = await Get.dialog<String>(
       AlertDialog(
@@ -56,10 +53,7 @@ class _ProfileViewState extends State<ProfileView> {
           ElevatedButton(
             onPressed: () {
               if (name.trim().isEmpty) {
-                Get.snackbar(
-                  'Perhatian',
-                  'Nama tidak boleh kosong.',
-                );
+                Get.snackbar('Perhatian', 'Nama tidak boleh kosong.');
                 return;
               }
 
@@ -139,18 +133,12 @@ class _ProfileViewState extends State<ProfileView> {
           ElevatedButton(
             onPressed: () {
               if (password.length < 6) {
-                Get.snackbar(
-                  'Perhatian',
-                  'Password minimal 6 karakter.',
-                );
+                Get.snackbar('Perhatian', 'Password minimal 6 karakter.');
                 return;
               }
 
               if (password != confirmation) {
-                Get.snackbar(
-                  'Perhatian',
-                  'Password tidak cocok.',
-                );
+                Get.snackbar('Perhatian', 'Password tidak cocok.');
                 return;
               }
 
@@ -171,9 +159,7 @@ class _ProfileViewState extends State<ProfileView> {
     );
 
     if (result != null && mounted) {
-      await authController.linkEmailPassword(
-        password: result,
-      );
+      await authController.linkEmailPassword(password: result);
     }
   }
 
@@ -241,23 +227,17 @@ class _ProfileViewState extends State<ProfileView> {
       ),
       body: Obx(() {
         final user = authController.user.value;
-        final isLoading =
-            authController.isLoading.value;
+        final isLoading = authController.isLoading.value;
 
         if (user == null) {
-          return const Center(
-            child: MonelyText(
-              text: 'Pengguna belum login.',
-            ),
-          );
+          return const Center(child: MonelyText(text: 'Pengguna belum login.'));
         }
 
         final email = user.email ?? '-';
 
-        final name = user.displayName ??
-            (email != '-'
-                ? email.split('@').first
-                : 'Pengguna');
+        final name =
+            user.displayName ??
+            (email != '-' ? email.split('@').first : 'Pengguna');
 
         final photoUrl = user.photoURL;
 
@@ -265,18 +245,15 @@ class _ProfileViewState extends State<ProfileView> {
             .map((provider) => provider.providerId)
             .toList();
 
-        final hasGoogle =
-            providers.contains('google.com');
+        final hasGoogle = providers.contains('google.com');
 
-        final hasPassword =
-            providers.contains('password');
+        final hasPassword = providers.contains('password');
 
         return SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // FOTO DAN IDENTITAS PENGGUNA
               Center(
                 child: Column(
@@ -285,15 +262,13 @@ class _ProfileViewState extends State<ProfileView> {
                       radius: 45,
                       backgroundColor: AppColors.linen,
                       child: ClipOval(
-                        child: photoUrl != null &&
-                                photoUrl.isNotEmpty
+                        child: photoUrl != null && photoUrl.isNotEmpty
                             ? Image.network(
                                 photoUrl,
                                 width: 90,
                                 height: 90,
                                 fit: BoxFit.cover,
-                                errorBuilder:
-                                    (context, error, stackTrace) {
+                                errorBuilder: (context, error, stackTrace) {
                                   return const Icon(
                                     Icons.person_outline,
                                     size: 45,
@@ -358,8 +333,7 @@ class _ProfileViewState extends State<ProfileView> {
                           ? user.displayName!
                           : 'Belum diatur',
                       trailing: IconButton(
-                        onPressed:
-                            isLoading ? null : editName,
+                        onPressed: isLoading ? null : editName,
                         icon: const Icon(
                           Icons.edit_outlined,
                           color: AppColors.forestMoss,
@@ -368,9 +342,7 @@ class _ProfileViewState extends State<ProfileView> {
                       ),
                     ),
 
-                    const Divider(
-                      color: AppColors.linen,
-                    ),
+                    const Divider(color: AppColors.linen),
 
                     _infoItem(
                       icon: Icons.email_outlined,
@@ -414,14 +386,10 @@ class _ProfileViewState extends State<ProfileView> {
                       title: 'Email & Password',
                       connected: hasPassword,
                       buttonLabel: 'Aktifkan',
-                      onPressed: isLoading
-                          ? null
-                          : activatePassword,
+                      onPressed: isLoading ? null : activatePassword,
                     ),
 
-                    const Divider(
-                      color: AppColors.linen,
-                    ),
+                    const Divider(color: AppColors.linen),
 
                     _loginMethod(
                       icon: Icons.g_mobiledata,
@@ -443,8 +411,7 @@ class _ProfileViewState extends State<ProfileView> {
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton.icon(
-                  onPressed:
-                      isLoading ? null : confirmLogout,
+                  onPressed: isLoading ? null : confirmLogout,
                   icon: const Icon(Icons.logout),
                   label: const MonelyText(
                     text: 'Keluar dari Akun',
@@ -473,8 +440,7 @@ class _ProfileViewState extends State<ProfileView> {
                       height: 48,
                       decoration: BoxDecoration(
                         color: AppColors.deepPine,
-                        borderRadius:
-                            BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                       child: Image.asset(
                         'assets/images/monely_logo.png',
@@ -519,11 +485,7 @@ class _ProfileViewState extends State<ProfileView> {
   }) {
     return Row(
       children: [
-        Icon(
-          icon,
-          color: AppColors.forestMoss,
-          size: 25,
-        ),
+        Icon(icon, color: AppColors.forestMoss, size: 25),
 
         const SizedBox(width: 14),
 
@@ -549,7 +511,7 @@ class _ProfileViewState extends State<ProfileView> {
           ),
         ),
 
-        if (trailing != null) trailing,
+        ?trailing,
       ],
     );
   }
@@ -564,11 +526,7 @@ class _ProfileViewState extends State<ProfileView> {
   }) {
     return Row(
       children: [
-        Icon(
-          icon,
-          color: AppColors.forestMoss,
-          size: 27,
-        ),
+        Icon(icon, color: AppColors.forestMoss, size: 27),
 
         const SizedBox(width: 14),
 
@@ -586,9 +544,7 @@ class _ProfileViewState extends State<ProfileView> {
               const SizedBox(height: 4),
 
               MonelyText(
-                text: connected
-                    ? 'Terhubung'
-                    : 'Belum terhubung',
+                text: connected ? 'Terhubung' : 'Belum terhubung',
                 color: AppColors.forestMoss,
                 fontSize: 12,
               ),
@@ -597,11 +553,7 @@ class _ProfileViewState extends State<ProfileView> {
         ),
 
         if (connected)
-          const Icon(
-            Icons.check_circle,
-            color: AppColors.forestMoss,
-            size: 24,
-          )
+          const Icon(Icons.check_circle, color: AppColors.forestMoss, size: 24)
         else
           TextButton(
             onPressed: onPressed,
@@ -612,10 +564,7 @@ class _ProfileViewState extends State<ProfileView> {
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
-            child: MonelyText(
-              text: buttonLabel,
-              fontSize: 12,
-            ),
+            child: MonelyText(text: buttonLabel, fontSize: 12),
           ),
       ],
     );

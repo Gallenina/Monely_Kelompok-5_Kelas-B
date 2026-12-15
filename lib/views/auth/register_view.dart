@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../widgets/monely_text.dart';
 import '../../widgets/app_colors.dart';
 
@@ -24,7 +25,6 @@ class _RegisterViewState extends State<RegisterView> {
 
   bool isPasswordVisible = false;
   bool isConfirmPasswordVisible = false;
-
 
   @override
   void dispose() {
@@ -58,42 +58,42 @@ class _RegisterViewState extends State<RegisterView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Logo Monely
-                Center(
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 75,
-                        height: 75,
-                        decoration: BoxDecoration(
+                  Center(
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 75,
+                          height: 75,
+                          decoration: BoxDecoration(
+                            color: AppColors.deepPine,
+                            borderRadius: BorderRadius.circular(22),
+                          ),
+                          child: Image.asset(
+                            'assets/images/monely_logo.png',
+                            width: 55,
+                            height: 55,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        const MonelyText(
+                          text: 'Monely',
+                          fontSize: 30,
+                          fontWeight: FontWeight.bold,
                           color: AppColors.deepPine,
-                          borderRadius: BorderRadius.circular(22),
                         ),
-                        child: Image.asset(
-                          'assets/images/monely_logo.png',
-                          width: 55,
-                          height: 55,
-                          fit: BoxFit.contain,
+                        const SizedBox(height: 5),
+                        const MonelyText(
+                          text: 'Ceritakan Keuanganmu Hari Ini!',
+                          fontSize: 13,
+                          color: AppColors.forestMoss,
+                          textAlign: TextAlign.center,
                         ),
-                      ),
-                      const SizedBox(height: 14),
-                      const MonelyText(
-                        text: 'Monely',
-                        fontSize: 30,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.deepPine,
-                      ),
-                      const SizedBox(height: 5),
-                      const MonelyText(
-                        text: 'Ceritakan Keuanganmu Hari Ini!',
-                        fontSize: 13,
-                        color: AppColors.forestMoss,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
 
-                const SizedBox(height: 45),
+                  const SizedBox(height: 45),
 
                   const MonelyText(
                     text: 'Create Account',
@@ -298,7 +298,9 @@ class _RegisterViewState extends State<RegisterView> {
                           ),
                         ),
                         child: authController.isLoading.value
-                            ? const CircularProgressIndicator(color: AppColors.snow)
+                            ? const CircularProgressIndicator(
+                                color: AppColors.snow,
+                              )
                             : const MonelyText(
                                 text: 'Daftar',
                                 fontSize: 16,
@@ -324,11 +326,11 @@ class _RegisterViewState extends State<RegisterView> {
                         GestureDetector(
                           onTap: () => Get.back(),
                           child: const MonelyText(
-                                   text: 'Login',
-                                   color: AppColors.deepPine,
-                                   fontWeight: FontWeight.bold,
-                                   fontSize: 14,
-                                 ),
+                            text: 'Login',
+                            color: AppColors.deepPine,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
                         ),
                       ],
                     ),

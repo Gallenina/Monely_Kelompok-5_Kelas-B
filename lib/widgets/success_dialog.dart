@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
@@ -7,10 +6,7 @@ import 'monely_text.dart';
 class SuccessDialog extends StatelessWidget {
   final String message;
 
-  const SuccessDialog({
-    super.key,
-    required this.message,
-  });
+  const SuccessDialog({super.key, required this.message});
 
   static Future<void> show(
     BuildContext context, {
@@ -38,29 +34,22 @@ class SuccessDialog extends StatelessWidget {
 class _SuccessDialogContent extends StatefulWidget {
   final String message;
 
-  const _SuccessDialogContent({
-    required this.message,
-  });
+  const _SuccessDialogContent({required this.message});
 
   @override
-  State<_SuccessDialogContent> createState() =>
-      _SuccessDialogContentState();
+  State<_SuccessDialogContent> createState() => _SuccessDialogContentState();
 }
 
-class _SuccessDialogContentState
-    extends State<_SuccessDialogContent> {
+class _SuccessDialogContentState extends State<_SuccessDialogContent> {
   @override
   void initState() {
     super.initState();
 
-    Future.delayed(
-      const Duration(milliseconds: 1500),
-      () {
-        if (mounted && ModalRoute.of(context)?.isCurrent == true) {
-          Navigator.of(context).pop();
-        }
-      },
-    );
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+        Navigator.of(context).pop();
+      }
+    });
   }
 
   @override
@@ -68,9 +57,7 @@ class _SuccessDialogContentState
     return Dialog(
       backgroundColor: AppColors.snow,
       insetPadding: const EdgeInsets.symmetric(horizontal: 32),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 300),
         child: Padding(
@@ -79,17 +66,11 @@ class _SuccessDialogContentState
             mainAxisSize: MainAxisSize.min,
             children: [
               TweenAnimationBuilder<double>(
-                tween: Tween<double>(
-                  begin: 0.0,
-                  end: 1.0,
-                ),
+                tween: Tween<double>(begin: 0.0, end: 1.0),
                 duration: const Duration(milliseconds: 450),
                 curve: Curves.easeOutBack,
                 builder: (context, value, child) {
-                  return Transform.scale(
-                    scale: value,
-                    child: child,
-                  );
+                  return Transform.scale(scale: value, child: child);
                 },
                 child: Container(
                   width: 85,

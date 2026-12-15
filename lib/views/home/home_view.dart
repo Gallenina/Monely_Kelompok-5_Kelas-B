@@ -54,7 +54,11 @@ class _HomeViewState extends State<HomeView> {
           builder: (context, setDialogState) {
             return AlertDialog(
               scrollable: true,
-              title: const MonelyText(text: 'Pilih Periode', fontSize: 20, fontWeight: FontWeight.bold),
+              title: const MonelyText(
+                text: 'Pilih Periode',
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
               content: SizedBox(
                 width: 320,
                 child: Column(
@@ -126,7 +130,11 @@ class _HomeViewState extends State<HomeView> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const MonelyText(text: 'Batal', fontSize: 14, color: AppColors.forestMoss),
+                  child: const MonelyText(
+                    text: 'Batal',
+                    fontSize: 14,
+                    color: AppColors.forestMoss,
+                  ),
                 ),
                 ElevatedButton(
                   onPressed: () {
@@ -136,7 +144,11 @@ class _HomeViewState extends State<HomeView> {
                     backgroundColor: AppColors.forestMoss,
                     foregroundColor: Colors.white,
                   ),
-                  child: const MonelyText(text: 'Terapkan', fontSize: 14, color: Colors.white),
+                  child: const MonelyText(
+                    text: 'Terapkan',
+                    fontSize: 14,
+                    color: Colors.white,
+                  ),
                 ),
               ],
             );
@@ -459,7 +471,8 @@ class _HomeViewState extends State<HomeView> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           MonelyText(
-                            text: '${monthNames[selectedMonth.month - 1]} ${selectedMonth.year}',
+                            text:
+                                '${monthNames[selectedMonth.month - 1]} ${selectedMonth.year}',
                             color: AppColors.deepPine,
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
@@ -580,13 +593,15 @@ class _HomeViewState extends State<HomeView> {
                         child: ElevatedButton.icon(
                           onPressed: () {
                             Get.to(
-                              () => HistoryView(
-                                initialMonth: selectedMonth,
-                              ),
+                              () => HistoryView(initialMonth: selectedMonth),
                             );
                           },
                           icon: const Icon(Icons.history),
-                          label: const MonelyText(text: 'Lihat Riwayat Transaksi', fontSize: 14, color: Colors.white),
+                          label: const MonelyText(
+                            text: 'Lihat Riwayat Transaksi',
+                            fontSize: 14,
+                            color: Colors.white,
+                          ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.forestMoss,
                             foregroundColor: Colors.white,
@@ -693,11 +708,7 @@ class _HomeViewState extends State<HomeView> {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 7),
-        MonelyText(
-          text: title,
-          color: AppColors.deepPine,
-          fontSize: 12,
-        ),
+        MonelyText(text: title, color: AppColors.deepPine, fontSize: 12),
       ],
     );
   }
@@ -731,11 +742,7 @@ class _HomeViewState extends State<HomeView> {
               fontWeight: FontWeight.bold,
             ),
             const SizedBox(height: 5),
-            MonelyText(
-              text: subtitle,
-              color: Colors.white,
-              fontSize: 10,
-            ),
+            MonelyText(text: subtitle, color: Colors.white, fontSize: 10),
           ],
         ),
       ),

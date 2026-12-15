@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
@@ -23,9 +22,7 @@ class DeleteTransactionDialog extends StatelessWidget {
     return AlertDialog(
       backgroundColor: AppColors.snow,
       scrollable: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
 
       content: SizedBox(
         width: 320,
@@ -61,8 +58,7 @@ class DeleteTransactionDialog extends StatelessWidget {
 
             // PESAN KONFIRMASI
             const MonelyText(
-              text:
-                  'Apakah kamu yakin ingin menghapus transaksi ini? Data yang dihapus tidak dapat dikembalikan.',
+              text: 'Apakah kamu yakin ingin menghapus transaksi ini? Data yang dihapus tidak dapat dikembalikan.',
               fontSize: 13,
               color: AppColors.forestMoss,
               textAlign: TextAlign.center,
@@ -122,12 +118,9 @@ class DeleteTransactionDialog extends StatelessWidget {
                         Navigator.of(context).pop(false);
                       },
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(
-                          color: AppColors.forestMoss,
-                        ),
+                        side: const BorderSide(color: AppColors.forestMoss),
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                       ),
                       child: const MonelyText(
@@ -153,8 +146,7 @@ class DeleteTransactionDialog extends StatelessWidget {
                         backgroundColor: AppColors.softRed,
                         foregroundColor: AppColors.snow,
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                       ),
                       child: const MonelyText(

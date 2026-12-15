@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
-import 'controllers/auth_controller.dart';
-import 'controllers/income_controller.dart';
-import 'controllers/expense_controller.dart';
+import 'firebase_options.dart';
 
+import 'bindings/app_bindings.dart';
+import 'controllers/auth_controller.dart';
 import 'services/local_storage_service.dart';
 import 'widgets/app_colors.dart';
 
-import 'firebase_options.dart';
 import 'views/auth/login_view.dart';
 import 'views/auth/register_view.dart';
 import 'views/home/home_view.dart';
@@ -26,8 +25,6 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   Get.put(AuthController(), permanent: true);
-  Get.put(IncomeController(), permanent: true);
-  Get.put(ExpenseController(), permanent: true);
 
   runApp(const MonelyApp());
 }
@@ -38,6 +35,7 @@ class MonelyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      initialBinding: AppBinding(),
       debugShowCheckedModeBanner: false,
       title: 'Monely',
       theme: ThemeData(
