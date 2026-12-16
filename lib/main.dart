@@ -10,6 +10,7 @@ import 'firebase_options.dart';
 import 'bindings/app_bindings.dart';
 import 'controllers/auth_controller.dart';
 import 'services/local_storage_service.dart';
+import 'services/notification_service.dart';
 import 'widgets/app_colors.dart';
 
 import 'views/auth/login_view.dart';
@@ -24,7 +25,7 @@ void main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  Get.put(AuthController(), permanent: true);
+  await NotificationService.init();
 
   runApp(const MonelyApp());
 }
