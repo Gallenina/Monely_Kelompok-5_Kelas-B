@@ -29,7 +29,49 @@ class _HistoryViewState extends State<HistoryView> {
   late DateTime selectedMonth;
 
   String selectedFilter = 'Semua';
+  String selectedCategory = 'Semua Kategori';
   bool isExporting = false;
+
+  // KATEGORI PEMASUKAN
+  static const List<String> incomeCategories = [
+    'Gaji',
+    'Bonus',
+    'Hadiah',
+    'Beasiswa',
+    'Penjualan',
+    'Investasi',
+    'Lainnya',
+  ];
+
+  // KATEGORI PENGELUARAN
+  static const List<String> expenseCategories = [
+    'Makanan & Minuman',
+    'Transportasi',
+    'Belanja',
+    'Pendidikan',
+    'Tagihan',
+    'Kesehatan',
+    'Hiburan',
+    'Lainnya',
+  ];
+
+  // PILIHAN KATEGORI BERDASARKAN JENIS TRANSAKSI
+  List<String> get categoryOptions {
+    if (selectedFilter == 'Pemasukan') {
+      return ['Semua Kategori', ...incomeCategories];
+    }
+
+    if (selectedFilter == 'Pengeluaran') {
+      return ['Semua Kategori', ...expenseCategories];
+    }
+
+    return [
+      'Semua Kategori',
+      ...incomeCategories.where((category) => category != 'Lainnya'),
+      ...expenseCategories.where((category) => category != 'Lainnya'),
+      'Lainnya',
+    ];
+  }
 
   static const List<String> monthNames = [
     'Januari',
@@ -465,17 +507,18 @@ class _HistoryViewState extends State<HistoryView> {
         // MENGURUTKAN TRANSAKSI TERBARU
         transactions.sort((a, b) => b.date.compareTo(a.date));
 
-        // FILTER JENIS TRANSAKSI
+        // FILTER JENIS DAN KATEGORI TRANSAKSI
         final filteredTransactions = transactions.where((transaction) {
-          if (selectedFilter == 'Pemasukan') {
-            return transaction.isIncome;
-          }
+          final matchesType =
+              selectedFilter == 'Semua' ||
+              (selectedFilter == 'Pemasukan' && transaction.isIncome) ||
+              (selectedFilter == 'Pengeluaran' && !transaction.isIncome);
 
-          if (selectedFilter == 'Pengeluaran') {
-            return !transaction.isIncome;
-          }
+          final matchesCategory =
+              selectedCategory == 'Semua Kategori' ||
+              transaction.category == selectedCategory;
 
-          return true;
+          return matchesType && matchesCategory;
         }).toList();
 
         final isLoading =
@@ -590,12 +633,66 @@ class _HistoryViewState extends State<HistoryView> {
                       backgroundColor: AppColors.linen,
                       showCheckmark: false,
                       onSelected: (_) {
+                        if (selectedFilter == filter) return;
+
                         setState(() {
                           selectedFilter = filter;
+                          selectedCategory = 'Semua Kategori';
                         });
                       },
                     );
                   }).toList(),
+                ),
+
+                const SizedBox(height: 20),
+
+                // FILTER KATEGORI
+                const MonelyText(
+                  text: 'Kategori',
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+
+                const SizedBox(height: 12),
+
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.linen,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<String>(
+                      value: selectedCategory,
+                      isExpanded: true,
+                      dropdownColor: AppColors.snow,
+                      icon: const Icon(
+                        Icons.keyboard_arrow_down,
+                        color: AppColors.forestMoss,
+                      ),
+                      items: categoryOptions.map((category) {
+                        return DropdownMenuItem<String>(
+                          value: category,
+                          child: MonelyText(
+                            text: category,
+                            fontSize: 14,
+                            color: AppColors.deepPine,
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() {
+                            selectedCategory = value;
+                          });
+                        }
+                      },
+                    ),
+                  ),
                 ),
 
                 const SizedBox(height: 28),
