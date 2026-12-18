@@ -500,87 +500,95 @@ class _HomeViewState extends State<HomeView> {
 
                       const SizedBox(height: 20),
 
+                      
                       // GRAFIK BATANG
                       SizedBox(
                         height: 230,
-                        child: BarChart(
-                          BarChartData(
-                            maxY: chartMaxY,
-                            minY: 0,
-                            gridData: FlGridData(
-                              show: true,
-                              drawVerticalLine: false,
-                              horizontalInterval: chartInterval,
-                              getDrawingHorizontalLine: (value) {
-                                return FlLine(
-                                  color: AppColors.linen,
-                                  strokeWidth: 1,
-                                );
-                              },
-                            ),
-                            borderData: FlBorderData(show: false),
-                            alignment: BarChartAlignment.spaceAround,
-                            groupsSpace: 12,
-                            titlesData: FlTitlesData(
-                              topTitles: const AxisTitles(
-                                sideTitles: SideTitles(showTitles: false),
-                              ),
-                              rightTitles: const AxisTitles(
-                                sideTitles: SideTitles(showTitles: false),
-                              ),
-                              leftTitles: AxisTitles(
-                                sideTitles: SideTitles(
-                                  showTitles: true,
-                                  reservedSize: 48,
-                                  interval: chartInterval,
-                                  getTitlesWidget: (value, meta) {
-                                    return MonelyText(
-                                      text: formatChartAmount(value),
-                                      color: AppColors.forestMoss,
-                                      fontSize: 10,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: SizedBox(
+                            width: 31 * 32.0,
+                            height: 230,
+                            child: BarChart(
+                              BarChartData(
+                                maxY: chartMaxY,
+                                minY: 0,
+                                gridData: FlGridData(
+                                  show: true,
+                                  drawVerticalLine: false,
+                                  horizontalInterval: chartInterval,
+                                  getDrawingHorizontalLine: (value) {
+                                    return FlLine(
+                                      color: AppColors.linen,
+                                      strokeWidth: 1,
                                     );
                                   },
                                 ),
-                              ),
-                              bottomTitles: AxisTitles(
-                                sideTitles: SideTitles(
-                                  showTitles: true,
-                                  reservedSize: 28,
-                                  interval: 5,
-                                  getTitlesWidget: (value, meta) {
-                                    return MonelyText(
-                                      text: value.toInt().toString(),
-                                      color: AppColors.forestMoss,
-                                      fontSize: 10,
-                                    );
-                                  },
+                                borderData: FlBorderData(show: false),
+                                alignment: BarChartAlignment.spaceAround,
+                                groupsSpace: 12,
+                                titlesData: FlTitlesData(
+                                  topTitles: const AxisTitles(
+                                    sideTitles: SideTitles(showTitles: false),
+                                  ),
+                                  rightTitles: const AxisTitles(
+                                    sideTitles: SideTitles(showTitles: false),
+                                  ),
+                                  leftTitles: AxisTitles(
+                                    sideTitles: SideTitles(
+                                      showTitles: true,
+                                      reservedSize: 48,
+                                      interval: chartInterval,
+                                      getTitlesWidget: (value, meta) {
+                                        return MonelyText(
+                                          text: formatChartAmount(value),
+                                          color: AppColors.forestMoss,
+                                          fontSize: 10,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  bottomTitles: AxisTitles(
+                                    sideTitles: SideTitles(
+                                      showTitles: true,
+                                      reservedSize: 28,
+                                      interval: 5,
+                                      getTitlesWidget: (value, meta) {
+                                        return MonelyText(
+                                          text: value.toInt().toString(),
+                                          color: AppColors.forestMoss,
+                                          fontSize: 10,
+                                        );
+                                      },
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                            barGroups: List.generate(31, (index) {
-                              final day = index + 1;
-                              final income = dailyIncome[day] ?? 0.0;
-                              final expense = dailyExpense[day] ?? 0.0;
+                                barGroups: List.generate(31, (index) {
+                                  final day = index + 1;
+                                  final income = dailyIncome[day] ?? 0.0;
+                                  final expense = dailyExpense[day] ?? 0.0;
 
-                              return BarChartGroupData(
-                                x: day,
-                                barsSpace: 3,
-                                barRods: [
-                                  BarChartRodData(
-                                    toY: income,
-                                    color: AppColors.forestMoss,
-                                    width: 5,
-                                    borderRadius: BorderRadius.circular(3),
-                                  ),
-                                  BarChartRodData(
-                                    toY: expense,
-                                    color: AppColors.warmStone,
-                                    width: 5,
-                                    borderRadius: BorderRadius.circular(3),
-                                  ),
-                                ],
-                              );
-                            }),
+                                  return BarChartGroupData(
+                                    x: day,
+                                    barsSpace: 3,
+                                    barRods: [
+                                      BarChartRodData(
+                                        toY: income,
+                                        color: AppColors.forestMoss,
+                                        width: 5,
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
+                                      BarChartRodData(
+                                        toY: expense,
+                                        color: AppColors.warmStone,
+                                        width: 5,
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
+                                    ],
+                                  );
+                                }),
+                              ),
+                            ),
                           ),
                         ),
                       ),

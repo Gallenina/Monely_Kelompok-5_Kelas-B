@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "194378529321-1tr7k652599ej2kkellrm8glo9fq71n5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.monely_kelompok_5",
+            "certificate_hash": "24494ebc67bfe88acdac917cc6a4ff048f15dcfe"
+          }
+        },
+        {
           "client_id": "194378529321-br0sq383s4jbn1up52151qb6nieuvjup.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
