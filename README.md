@@ -31,6 +31,7 @@ Monely adalah aplikasi pencatat keuangan yang membantu pengguna mengelola dan me
 - [x] Pencatatan pengeluaran
 - [x] Grafik pemasukan berdasarkan bulan
 - [x] Pemilihan bulan dan tahun pada grafik
+- [x] Pemilihan Riwayat Berdasarkan Kategori
 - [x] Riwayat transaksi
 
 *Catatan: Sesuaikan tanda centang dengan status fitur terbaru dari seluruh anggota kelompok.*
